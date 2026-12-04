@@ -7,24 +7,19 @@ name: pages
 # to it (web/aliases/README.md).
 #
 # Every push builds the Emscripten frontend, runs it in headless Chrome, and only
-# then publishes build_web/site/ as the whole website. There is no gh-pages
-# branch: the site is an artifact handed to actions/deploy-pages.
+# then publishes build_web/site/ to the gh-pages branch.
 #
 # One-time setup, in the repository's settings (a workflow's own token cannot do
 # any of these):
-#   Settings > Pages > Build and deployment > Source: "GitHub Actions"
-#     -- NOT "Deploy from a branch". A branch source publishes the repository
-#     through Jekyll instead of running this workflow, which is how the site came
-#     to be a rendered README once `wasm` merged into master. The emulator is the
-#     site; there is no landing page in front of it.
+#   Run this workflow once to create `gh-pages`, then select it as the Pages source.
+#   Settings > Pages > Build and deployment > Source: "Deploy from a branch"
+#     Branch: gh-pages, folder: / (root)
 #   Settings > Environments > github-pages > Deployment branches: allow `master`
-#     (the environment is created restricted to the default branch, and it was
-#     set to `wasm` while the web frontend lived on that branch)
+#   Optional: Settings > Secrets and variables > Actions > Variables:
+#     PAGES_CNAME=arcade.sonicthefighte.rs (omit this in forks for the github.io URL)
 #   Settings > Pages > Custom domain: arcade.sonicthefighte.rs, then Enforce HTTPS
 #   DNS: CNAME  arcade -> biggestsonicfan.github.io   (DNS only, not proxied, at
 #     least until GitHub has issued the certificate)
-# A CNAME file in the site would be ignored: with an Actions deployment the
-# custom domain lives in the settings.
 on:
   push:
     # The web frontend lived on `wasm` until PR #20; `wasm` is now an ancestor of
@@ -133,37 +128,41 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - uses: actions/upload-pages-artifact@v5
+      # Branch-based Pages needs Jekyll disabled. Keep a custom domain only when
+      # explicitly configured, so forks use their own github.io project URL.
+      - name: Prepare Pages files
+        if: github.event_name != 'pull_request'
+        env:
+          PAGES_CNAME: ${{ vars.PAGES_CNAME }}
+        run: |
+          touch build_web/site/.nojekyll
+          if [ -n "$PAGES_CNAME" ]; then
+            printf '%s\n' "$PAGES_CNAME" > build_web/site/CNAME
+          fi
+
+      - uses: actions/upload-artifact@v7
         if: github.event_name != 'pull_request'
         with:
+          name: pages-site
           path: build_web/site
+          include-hidden-files: true
 
   deploy:
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
+      contents: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # Every deploy printed
-      #   [DEP0040] DeprecationWarning: The `punycode` module is deprecated.
-      # "Use a userland alternative" is advice to whoever wrote the require(), and
-      # that is not us: it is in this action's own bundle (dist/index.js has
-      # `module.exports = require("punycode")`, pulled in through tr46), in v5.0.1
-      # and on its main branch alike. Nothing of ours runs in that process, and
-      # tools/*.mjs are clean under --trace-deprecation.
-      #
-      # Upstream: actions/deploy-pages issue #434, fix in PR #433 ("Upgrade artifact
-      # client to remove punycode deprecation"), open as of 2026-09-19.
-      # WHEN #433 SHIPS: bump the action to that release and DELETE this env block.
-      # Until then this silences that one code and no other -- a warning nobody here
-      # can act on teaches people to skip warnings. It hides a message, never a
-      # failure: if a future Node drops `punycode`, the step fails loudly either way.
-      - id: deployment
-        uses: actions/deploy-pages@v5
-        env:
-          NODE_OPTIONS: --disable-warning=DEP0040
+      - uses: actions/download-artifact@v7
+        with:
+          name: pages-site
+          path: site
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: site
