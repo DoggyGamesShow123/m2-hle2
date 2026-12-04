@@ -1,13 +1,13 @@
 /*
- * The front page's boxes (home.html), one per game in m2hle-games.js. The box
+ * The front page's boxes (home.html, also deployed as index.html), one per game
+ * in m2hle-games.js. The box
  * plays the game's first profile; under it, every variant, each its own link,
  * or greyed when the emulator has no profile for it yet.
  */
 'use strict';
 
 (() => {
-  /* The address is the site's root, not home.html: index.html sent the visit
-   * here only because it named no game, and the root is the link to share. */
+  /* Keep the shared address at the site root rather than /home.html. */
   if (/\/home\.html$/.test(location.pathname)) history.replaceState(null, '', './' + m2hleLang.query());
 
   const make = (tag, props, ...kids) => {

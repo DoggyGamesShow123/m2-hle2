@@ -7,8 +7,8 @@
 <meta name="description" content="Play Sega Model 2 arcade games in your browser, with your own copy of the game.">
 <meta name="theme-color" content="#001735">
 <!-- The arcade's front page (Pinboard #881): a box per game, as noclip.website
-     shows its games. index.html sends a visit that names no game here; a box
-     links back to it with ?game= and ?profile= filled in (m2hle-games.js). No
+     shows its games. A box links to the site root with ?game= and ?profile=
+     filled in (m2hle-games.js); the root routes that visit to game.html. No
      game art: the site holds no Sega asset (CLAUDE.md), so a box is its colours
      and its words. -->
 <style>
@@ -83,6 +83,7 @@ footer a { color: #CFF3FF; }
 </footer>
 <script src="m2hle-lang.js?v=@M2HLE_VERSION@"></script>
 <script src="m2hle-games.js?v=@M2HLE_VERSION@"></script>
+<script>if (m2hleGames.picked) location.replace('game.html' + location.search + location.hash);</script>
 <script src="m2hle-nozoom.js?v=@M2HLE_VERSION@"></script>
 <script src="m2hle-home.js?v=@M2HLE_VERSION@"></script>
 </body>

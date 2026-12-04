@@ -30,7 +30,7 @@
  * The game page's menu and its panels (Pinboard #944) bring their own words:
  * m2hle-lang-menu.js the page's markup, and each script that writes text (the
  * lag check, the lobby, replays, ...) its own keys, with add() at its top.
- * index.html translates its markup itself, just before those scripts run;
+ * The game page translates its markup itself, just before those scripts run;
  * another page is translated at DOMContentLoaded.
  */
 'use strict';
@@ -129,7 +129,7 @@ const m2hleLang = (() => {
   }
 
   /* Translate everything under `root` that names a key. A page that calls this
-   * itself, before its scripts fill it in (index.html), is not done again at
+   * itself, before its scripts fill it in (the game page), is not done again at
    * DOMContentLoaded, which would undo what they wrote. */
   let applied = false;
   /* Translate everything under `root` that names a key. */

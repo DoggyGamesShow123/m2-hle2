@@ -1,11 +1,11 @@
 /*
- * The game page's own words in its markup (index.html), by language: the menu,
+ * The game page's own words in its markup, by language: the menu,
  * the panels it opens and their fine print (Pinboard #944). Loaded after
- * m2hle-lang.js. index.html names each with data-i18n and translates itself
+ * m2hle-lang.js. The game page names each with data-i18n and translates itself
  * (m2hleLang.apply) just before its scripts run; what a script writes later
  * (a status line, a list, a label that changes) is in that script's own table.
  *
- * English is what index.html says, word for word: a key here and the markup it
+ * English is what the game page says, word for word: a key here and the markup it
  * names change together.
  */
 'use strict';

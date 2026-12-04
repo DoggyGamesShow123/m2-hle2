@@ -15,8 +15,8 @@
 
 const m2hleGame = (() => {
   const params = new URLSearchParams(location.search);
-  /* index.html sends a visit with no game to the front page before this runs;
-   * Sonic the Fighters only if that did not happen yet. */
+  /* The gallery routes game visits here; direct game-page visits without a
+   * selection default to Sonic the Fighters. */
   const picked = m2hleGames.picked || { id: 'sfight', profile: 'sfight_console' };
   const id = picked.id;
   const game = Object.assign({ id, profile: picked.profile }, m2hleGames.text(id),
@@ -29,7 +29,7 @@ const m2hleGame = (() => {
     if (/^(0x[0-9a-f]+|\d+)$/i.test(w[1] || '')) game.args.push('--wheel-speed=' + w[1]);
   }
 
-  /* The page's own words for the game (index.html's are the whole arcade's),
+  /* The page's own words for the game (the game page template's are generic),
    * in the visit's language (m2hle-lang.js). */
   document.title = game.title;
   const head = document.querySelector('#panel .ps-title');
@@ -44,7 +44,7 @@ const m2hleGame = (() => {
   /* The arcade (arcade/stf-arcade.mjs): a shared board per game, and whether this
    * browser keeps the game's own. ?game= tells it which board and which words: Sega
    * Rally's own, not the Fly's, which are Sonic the Fighters'. Named with this
-   * script's own ?v=, as index.html names everything. A game the arcade keeps no
+   * script's own ?v=, as the game page names everything. A game the arcade keeps no
    * board for (arcade: false) runs without it, on the browser's own save. */
   if (document.currentScript && game.arcade !== false) {
     const s = document.createElement('script');

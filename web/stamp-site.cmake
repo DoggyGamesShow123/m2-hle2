@@ -1,16 +1,16 @@
-# Stamp the build's version into the copied page.
+# Stamp the build's version into the copied pages.
 #
 #   cmake -DSITE=<dir> -DVERSION=<version> -P web/stamp-site.cmake
 #
-# index.html names every other file with ?v=<version>, and the page script does
+# The game page names every other file with ?v=<version>, and the page script does
 # the same for the two files it loads itself (m2hle.wasm, the audio worklet).
 # GitHub Pages serves everything with a 10 minute cache lifetime and no way to
 # change it, so without this a visitor arriving just after a deploy can get the
 # new m2hle.js against the old page script, or the old .wasm against the new .js
-# -- and those are built as a pair. With it, one index.html always asks for one
+# -- and those are built as a pair. With it, one game page always asks for one
 # consistent set.
 #
-# The stylesheet names its fonts (fonts/*.woff2) the same way, and index.html
+# The stylesheet names its fonts (fonts/*.woff2) the same way, and the game page
 # preloads them under those very URLs, so both files are stamped.
 foreach(page index.html home.html m2hle.css)
   file(READ "${SITE}/${page}" text)
@@ -18,21 +18,27 @@ foreach(page index.html home.html m2hle.css)
   file(WRITE "${SITE}/${page}" "${text}")
 endforeach()
 
-# A game's own page: index.html with that game's words in its head. m2hle-game.js
+# Keep the emulator entry separate from the gallery: Pages serves index.html at
+# the project URL, while game.html handles links carrying ?game=.
+file(READ "${SITE}/index.html" text)
+file(WRITE "${SITE}/game.html" "${text}")
+
+# A game's own page: game.html with that game's words in its head. m2hle-game.js
 # gives the page its game's title once it runs, but a link preview (Discord, a chat
 # app, a search engine) reads the page without running it, so a link that should
 # name its game points at sfight.html, srallyc.html, vonj.html, dynamcop.html,
 # fvipers.html, hotd.html, daytona.html or vcop.html (m2hle-games.js picks the game
 # from the file name; Pinboard #673, #881, #935). The same text as m2hle-game.js sets.
-file(READ "${SITE}/index.html" text)
+file(READ "${SITE}/game.html" text)
 set(site_title "<title>Model 2 Arcade</title>")
 set(site_desc "content=\"Play Sega Model 2 arcade games in your browser, with your own copy of the game.\"")
 foreach(want site_title site_desc)
   string(FIND "${text}" "${${want}}" at)
   if(at EQUAL -1)
-    message(FATAL_ERROR "stamp-site: index.html no longer has ${${want}}; update the game pages' words here")
+    message(FATAL_ERROR "stamp-site: game page no longer has ${${want}}; update the named game pages here")
   endif()
 endforeach()
+
 foreach(game "sfight|Sonic the Fighters" "srallyc|Sega Rally Championship"
              "vonj|Cyber Troopers Virtual-On" "dynamcop|Dynamite Cop"
              "fvipers|Fighting Vipers" "hotd|The House of the Dead"
@@ -57,3 +63,8 @@ foreach(game "sfight|Sonic the Fighters" "srallyc|Sega Rally Championship"
     "content=\"Play ${title} in your browser, with your own copy of the game.\"" page "${page}")
   file(WRITE "${SITE}/${id}.html" "${page}")
 endforeach()
+
+# The website root is the gallery. The source index.html above is the emulator
+# template used by game.html and the named game pages.
+file(READ "${SITE}/home.html" text)
+file(WRITE "${SITE}/index.html" "${text}")
