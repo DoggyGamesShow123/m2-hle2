@@ -1,7 +1,7 @@
 /*
  * The games this site plays, and which one a visit asked for (Pinboard #881).
- * Loaded first by both pages: home.html draws a box per game from it, and
- * index.html runs the one picked (m2hle-game.js).
+ * Loaded by the gallery to draw a box per game, and by the game page to run
+ * the one picked (m2hle-game.js).
  *
  *   arcade.sonicthefighte.rs/?game=sfight&profile=sfight_console
  *

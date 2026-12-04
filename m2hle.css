@@ -9,23 +9,23 @@
  * emulator; the start-up screen (#panel) covers it until a game is running. */
 
 /* The fonts the canvas uses too (tools/ps3ui/bake_fonts.py --site): SIL OFL 1.1,
- * the licences beside them in fonts/. r1484-07ecefb is stamped by
+ * the licences beside them in fonts/. r1485-695b25f is stamped by
  * web/stamp-site.cmake like the page's own ?v= links. */
 @font-face {
   font-family: "PS3 Title";
-  src: url("fonts/title.woff2?v=r1484-07ecefb") format("woff2");
+  src: url("fonts/title.woff2?v=r1485-695b25f") format("woff2");
   font-weight: 900;
   font-display: swap;
 }
 @font-face {
   font-family: "PS3 Text";
-  src: url("fonts/text.woff2?v=r1484-07ecefb") format("woff2");
+  src: url("fonts/text.woff2?v=r1485-695b25f") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "PS3 Mono";
-  src: url("fonts/mono.woff2?v=r1484-07ecefb") format("woff2");
+  src: url("fonts/mono.woff2?v=r1485-695b25f") format("woff2");
   font-weight: 500;
   font-display: swap;
 }

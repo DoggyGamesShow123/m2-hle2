@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-version="r1484-07ecefb">
+<html lang="en" data-version="r1485-695b25f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,20 +7,20 @@
 <meta name="description" content="Play Sega Model 2 arcade games in your browser, with your own copy of the game.">
 <meta name="theme-color" content="#001735">
 <!-- The arcade's front page (Pinboard #881): a box per game, as noclip.website
-     shows its games. index.html sends a visit that names no game here; a box
-     links back to it with ?game= and ?profile= filled in (m2hle-games.js). No
+     shows its games. A box links to the site root with ?game= and ?profile=
+     filled in (m2hle-games.js); the root routes that visit to game.html. No
      game art: the site holds no Sega asset (CLAUDE.md), so a box is its colours
      and its words. -->
 <style>
 @font-face {
   font-family: "PS3 Title";
-  src: url("fonts/title.woff2?v=r1484-07ecefb") format("woff2");
+  src: url("fonts/title.woff2?v=r1485-695b25f") format("woff2");
   font-weight: 900;
   font-display: swap;
 }
 @font-face {
   font-family: "PS3 Text";
-  src: url("fonts/text.woff2?v=r1484-07ecefb") format("woff2");
+  src: url("fonts/text.woff2?v=r1485-695b25f") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
@@ -77,13 +77,14 @@ footer a { color: #CFF3FF; }
   <noscript><p>This page needs JavaScript to run the games.</p></noscript>
 </main>
 <footer>
-  <span id="build">r1484-07ecefb</span> &middot;
+  <span id="build">r1485-695b25f</span> &middot;
   <a href="https://github.com/biggestsonicfan/m2-hle2" target="_blank" rel="noopener noreferrer" data-i18n="site.source">Source on GitHub</a> &middot;
   <span id="langs"><span data-i18n="site.language">Language</span>:</span>
 </footer>
-<script src="m2hle-lang.js?v=r1484-07ecefb"></script>
-<script src="m2hle-games.js?v=r1484-07ecefb"></script>
-<script src="m2hle-nozoom.js?v=r1484-07ecefb"></script>
-<script src="m2hle-home.js?v=r1484-07ecefb"></script>
+<script src="m2hle-lang.js?v=r1485-695b25f"></script>
+<script src="m2hle-games.js?v=r1485-695b25f"></script>
+<script>if (m2hleGames.picked) location.replace('game.html' + location.search + location.hash);</script>
+<script src="m2hle-nozoom.js?v=r1485-695b25f"></script>
+<script src="m2hle-home.js?v=r1485-695b25f"></script>
 </body>
 </html>

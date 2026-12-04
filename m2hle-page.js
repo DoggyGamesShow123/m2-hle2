@@ -83,7 +83,7 @@ m2hleLang.add({
 
 const $ = (id) => document.getElementById(id);
 
-/* The build this page belongs to, stamped into index.html (web/stamp-site.cmake).
+/* The build this page belongs to, stamped into the game page (web/stamp-site.cmake).
  * Every file the page loads by itself is asked for under it, so a cached copy from
  * a previous deploy is never paired with this one. */
 const VERSION = document.documentElement.dataset.version || 'dev';

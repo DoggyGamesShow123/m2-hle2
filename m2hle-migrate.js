@@ -26,7 +26,7 @@
 'use strict';
 
 (() => {
-  /* index.html's <meta name="m2hle-migrate">: this site's origin, then the old ones. */
+  /* The game page's <meta name="m2hle-migrate">: this site's origin, then the old ones. */
   const meta = document.querySelector('meta[name="m2hle-migrate"]');
   const [HERE, ...OLD] = meta ? meta.content.split(/\s+/).filter(Boolean) : [];
   const PAGE = '/m2hle-migrate.html';
